@@ -1,0 +1,70 @@
+<!-- 
+  V2 - Professional & Futuristic "Light Tube" Design
+  Copy this HTML code into your "Ikon Tong Sampah" ui_template node.
+-->
+<div style="
+    font-family: 'Inter', 'Roboto', sans-serif;
+    display: flex;
+    justify-content: space-around;
+    align-items: center; /* Center items vertically */
+    height: 220px; /* Increased height for the new design */
+    background: transparent;
+    padding: 10px;
+">
+  <!-- This part repeats for each value in the payload array -->
+  <div ng-repeat="val in msg.payload track by $index" style="
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+  ">
+
+    <!-- Percentage Value -->
+    <div style="
+        color: #ffffff;
+        font-weight: 700;
+        font-size: 20px;
+        margin-bottom: 12px;
+        text-shadow: 0 0 8px {{['#00ffcc','#00e5ff','#ffaa00'][$index]}};
+    ">{{val}}%</div>
+    
+    <!-- The track/casing for the light tube -->
+    <div style="
+        width: 35px; /* Thinner for a sleeker look */
+        height: 120px;
+        background: rgba(0,0,0,0.5); /* Dark, semi-transparent casing */
+        border-radius: 20px; /* Pill shape */
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #222;
+        box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+    ">
+      
+      <!-- The colored light tube that shows the level -->
+      <div style="
+          width:100%; 
+          position:absolute; 
+          bottom:0; 
+          transition: height 0.5s ease; 
+          height:{{val}}%;
+          border-radius: 20px;
+          /* Applying gradient and glow effect */
+          background: linear-gradient(to top, {{['#00ffcc','#00e5ff','#ffaa00'][$index]}}, {{['rgba(0,255,204,0)','rgba(0,229,255,0)','rgba(255,170,0,0)'][$index]}});
+          box-shadow: 0 0 18px 3px {{['#00ffcc','#00e5ff','#ffaa00'][$index]}};
+      ">
+      </div>
+    </div>
+    
+    <!-- Sensor Label Text -->
+    <div style="
+        color: #a0a0a0; 
+        font-size: 12px; 
+        margin-top: 15px; /* More space */
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 1px; /* Wider spacing */
+    ">
+      {{['Organik','Anorganik','Logam'][$index]}}
+    </div>
+  </div>
+</div>
